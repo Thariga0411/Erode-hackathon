@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light: #EFF6FF;
+  --secondary: #0D9488;
+  --accent: #10B981;
+  --dark: #0F172A;
+  --ink: #1E293B;
+  --muted: #64748B;
+  --card-bg: #FFFFFF;
+  --page-bg: #F8FAFC;
+  --border: #E2E8F0;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-dark: var(--dark);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-card-bg: var(--card-bg);
+  --color-page-bg: var(--page-bg);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+/* Keep page content clear of the fixed mobile tab bar (components/Sidebar.tsx) */
+@media (max-width: 1023px) {
+  body:has(.mobile-tabbar) {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1s linear infinite;
+}
